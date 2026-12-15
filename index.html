@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AG Lab · Multi-Sigma 및 울산 3사 적용 AI 기법 완전 해설서</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --line: #e5e7eb;
+      --navy: #0f294a;
+      --navy-soft: #eef3f9;
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --radius: 14px;
+      --shadow: 0 2px 14px rgba(15, 41, 74, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.78;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .nav-links a.pdf-pill {
+      background: var(--navy);
+      color: #fff;
+      margin-left: 4px;
+    }
+    .nav-links a.pdf-pill:hover {
+      background: #1a3f6e;
+      color: #fff;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f294a 0%, #173a66 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.16);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 33px);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 15.5px;
+      max-width: 720px;
+    }
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #ffffff; color: var(--navy); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.13); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+    /* Sections & Cards */
+    section {
+      margin-top: 40px;
+      scroll-margin-top: 66px;
+    }
+    .sec-kicker {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .sec-lead {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: #1f2937;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      vertical-align: middle;
+    }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--navy);
+      background: var(--navy-soft);
+      font-size: 15px;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+
+    /* Two-column Comparison Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .mini-box {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .mini-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .mini-box p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #fbfcfe;
+      border: 1px solid #dbe4f0;
+      border-radius: 12px;
+      padding: 18px 14px 12px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Bullet Lists */
+    ul.clean {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+    ul.clean li strong {
+      color: var(--navy);
+    }
+
+    /* Accordion Q&A */
+    details.qa {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    details.qa summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.qa summary::-webkit-details-marker { display: none; }
+    details.qa summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    details.qa[open] summary::after { content: "−"; }
+    details.qa[open] summary { border-bottom: 1px solid var(--line); background: #f3f6fb; }
+    .qa-body {
+      padding: 15px 18px;
+      font-size: 14.8px;
+      color: #1f2937;
+      background: #ffffff;
+    }
+
+    /* Cheat Sheet Table */
+    .cheat-list {
+      display: grid;
+      gap: 12px;
+    }
+    .cheat-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .cheat-term {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .cheat-desc {
+      font-size: 14.8px;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 26px 20px; }
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .cheat-item { grid-template-columns: 1fr; gap: 6px; }
+      body { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">AG LAB · 기법 해설서</a>
+    <div class="nav-links">
+      <a href="#why-ood">왜 OOD인가</a>
+      <a href="#multisigma">Multi-Sigma 4대 기법</a>
+      <a href="#kdm">01 케이디엠텍</a>
+      <a href="#ark">02 아크모빌리티</a>
+      <a href="#hyundai">03 현대공업</a>
+      <a href="#senior-notes">시니어 해설</a>
+      <a href="#cheatsheet">1분 요약</a>
+      <a class="pdf-pill" href="./AGLab_울산3사_MultiSigma_OOD검증_A4_3종.pdf" target="_blank">A4 PDF 열기</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-eyebrow">Meeting Study Guide · 2026-12-15</span>
+    <h1>숫자 뒤에 숨은 진짜 원리:<br />Multi-Sigma 방법론과 울산 3사 적용 AI 기법 완전 해설</h1>
+    <p>
+      미팅에서 “어떻게 만들었나요?”, “현장에 넣으면 진짜 되나요?”라는 질문이 나왔을 때,
+      성적표 숫자만 읊는 대신 <strong>왜 이 구조를 택했고, 어떤 원리로 작동하며, 현장의 어떤 함정을 피했는지</strong>를
+      자신 있게 설명할 수 있도록 정리한 개념 해설서입니다.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#multisigma">Multi-Sigma 4대 기법부터 보기 ↓</a>
+      <a class="btn btn-ghost" href="./AGLab_울산3사_MultiSigma_OOD검증_A4_3종.pdf" target="_blank">📄 실측 A4 원페이저 3종 PDF 열기</a>
+    </div>
+  </header>
+
+  <!-- PART 0: WHY OOD -->
+  <section id="why-ood">
+    <div class="sec-kicker">Prologue · 출발점</div>
+    <h2 class="sec-title">1. 왜 처음 나온 “100% / 오탐 0%”를 그대로 들고 가면 안 됐을까?</h2>
+    <p class="sec-lead">
+      AI를 조금이라도 써 본 제조업 담당자는 “정확도 100%, 오탐 0%”라는 숫자를 보는 순간 감탄하는 게 아니라 오히려 경계합니다.
+      그 의심은 정확히 맞았고, 그 원인은 <strong>ID(내부 분포)와 OOD(현장 미학습 분포)의 차이</strong>에 있습니다.
+    </p>
+
+    <div class="card">
+      <h3>기출문제집 100점(ID) vs 낯선 현장 실전(OOD)</h3>
+      <p>
+        인공지능을 학습시킬 때 만든 연습 데이터와 비슷한 모양의 시험지로 평가하는 것을 <strong>ID(In-Distribution, 동일 분포) 평가</strong>라고 합니다.
+        마치 학원에서 매일 풀던 유형의 기출문제집으로 모의고사를 보고 100점을 받는 것과 같습니다. 모델이 “개념을 이해해서” 맞혔는지, “문제집의 말투와 형식을 외워서” 맞혔는지 구분이 안 됩니다.
+      </p>
+      <p>
+        반면 실제 공장과 사무실에는 학습 때 한 번도 본 적 없는 지저분한 데이터가 들어옵니다.
+        이메일 본문에 대충 적힌 견적서, 스캔이 흐릿한 OCR 문서, 흙탕물이 반쯤 튄 번호판, 장마철 습도가 치솟고 금형이 낡아 온도가 떨어진 날의 발포 라인, 카메라에 살짝 삐딱하게 찍힌 부품 등이 모두 <strong>OOD(Out-of-Distribution, 분포 밖 데이터)</strong>입니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>❌ 1차 검증의 함정 (ID 중심)</h4>
+          <p>
+            깔끔한 시험지에서는 모델이 100점을 받습니다. 하지만 그걸 그대로 현장에 납품하면, 작은 외란(단위 표기 혼용, 흙탕물, 조명 역광, 습도 변화) 하나로 성능이 급락하는 ‘데모용 AI’가 됩니다.
+          </p>
+        </div>
+        <div class="mini-box">
+          <h4>✅ 이번 재검증의 방향 (OOD + Multi-Sigma)</h4>
+          <p>
+            일부러 가혹한 미학습 외란 환경을 만들어 <strong>어디서 얼마나 깨지는지 먼저 드러낸 뒤</strong>, 모델과 규칙·제어 구조를 보강했습니다. 남은 한계와 해결책까지 투명하게 제시하는 것이 진짜 엔지니어링입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <div class="callout-title">미팅에서 통하는 핵심 멘트</div>
+        “깔끔한 내부 시험에서 100%가 나왔지만 그건 현장 성능이 아니라고 판단했습니다. 그래서 일부러 학습에 없던 지저분한 현장 조건을 걸어 모델을 깨뜨려 봤고, 깨진 원인을 잡아서 다시 올린 실전 결과표를 가져왔습니다.”
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 1: MULTI-SIGMA 4 PILLARS -->
+  <section id="multisigma">
+    <div class="sec-kicker">Core Framework · 핵심 방법론</div>
+    <h2 class="sec-title">2. AIZOTH Multi-Sigma® 4대 방법론, 쉽게 이해하기</h2>
+    <p class="sec-lead">
+      제조·산업 AI 분야의 대표적인 실무 프레임워크인 Multi-Sigma는 AI를 “단순 예측기”로 끝내지 않습니다.
+      <strong>현장의 연쇄 구조, 원인 방향, 상충하는 목표, 통제 불가능한 변수</strong>까지 한 번에 설계하는 4가지 기둥으로 이루어져 있습니다.
+    </p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Sigma 4대 방법론 흐름도">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+          </marker>
+        </defs>
+        <!-- Step 1 -->
+        <rect x="12" y="28" width="174" height="162" rx="12" fill="#eef3f9" stroke="#1d4ed8" stroke-width="1.6"/>
+        <text x="99" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">PILLAR 01</text>
+        <text x="99" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">AI 연쇄 예측</text>
+        <text x="99" y="96" text-anchor="middle" font-size="11.5" fill="#4b5563">(AI Chaining)</text>
+        <text x="99" y="124" text-anchor="middle" font-size="12" fill="#1f2937">앞단 모델의 출력·오차가</text>
+        <text x="99" y="142" text-anchor="middle" font-size="12" fill="#1f2937">뒷단 판단·제어로 이어지는</text>
+        <text x="99" y="160" text-anchor="middle" font-size="12" fill="#1f2937">현장 파이프라인 통째 연결</text>
+
+        <line x1="186" y1="109" x2="210" y2="109" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 2 -->
+        <rect x="214" y="28" width="174" height="162" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+        <text x="301" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">PILLAR 02</text>
+        <text x="301" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">방향성 요인 분석</text>
+        <text x="301" y="96" text-anchor="middle" font-size="11.5" fill="#4b5563">(Factor Sensitivity)</text>
+        <text x="301" y="124" text-anchor="middle" font-size="12" fill="#1f2937">어떤 변수를 올릴 때</text>
+        <text x="301" y="142" text-anchor="middle" font-size="12" fill="#1f2937">품질이 좋아지는지/나빠지는지</text>
+        <text x="301" y="160" text-anchor="middle" font-size="12" fill="#1f2937">‘방향(+)·(−)과 크기’ 분해</text>
+
+        <line x1="388" y1="109" x2="412" y2="109" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 3 -->
+        <rect x="416" y="28" width="174" height="162" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+        <text x="503" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">PILLAR 03</text>
+        <text x="503" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">다목적 파레토 탐색</text>
+        <text x="503" y="96" text-anchor="middle" font-size="11.5" fill="#4b5563">(Pareto Frontier)</text>
+        <text x="503" y="124" text-anchor="middle" font-size="12" fill="#1f2937">원가 vs 품질, 속도 vs 정확도</text>
+        <text x="503" y="142" text-anchor="middle" font-size="12" fill="#1f2937">상충 목표의 최적 경계선을</text>
+        <text x="503" y="160" text-anchor="middle" font-size="12" fill="#1f2937">그려 운전 모드 선택권 제공</text>
+
+        <line x1="590" y1="109" x2="614" y2="109" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 4 -->
+        <rect x="618" y="28" width="170" height="162" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+        <text x="703" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">PILLAR 04</text>
+        <text x="703" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">로버스트 최적화</text>
+        <text x="703" y="96" text-anchor="middle" font-size="11.5" fill="#4b5563">(Robust Optimization)</text>
+        <text x="703" y="124" text-anchor="middle" font-size="12" fill="#1f2937">습도·노후·센서오차 같은</text>
+        <text x="703" y="142" text-anchor="middle" font-size="12" fill="#1f2937">통제 불가 외란이 닥쳐도</text>
+        <text x="703" y="160" text-anchor="middle" font-size="12" fill="#1f2937">무너지지 않는 방어적 최적점</text>
+      </svg>
+      <div class="diagram-caption">그림 1. Multi-Sigma 4대 방법론의 흐름 — 예측에서 끝나지 않고 현장 의사결정·외란 방어까지 연결</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge">기법 1</span> AI 연쇄 예측 (AI Chaining)</h3>
+      <p>
+        현장의 일은 AI 모델 하나로 끝나지 않습니다. 예를 들어 톨게이트 로봇은 “카메라로 창문 위치 추정(1단계) → 그 좌표를 보고 로봇 팔 이동(2단계)”으로 돌아갑니다.
+        발포 공정도 “설비 세팅 → 금형 내부 압력 파형 → 미충진·핀홀·경도 발생 → 최종 불량 판정”의 연쇄입니다.
+      </p>
+      <p>
+        <strong>AI 연쇄 기법</strong>은 각 모델을 따로따로 채점하지 않고, <strong>앞단 모델의 예측값과 오차를 실제 뒷단 모델에 그대로 넘겨서 끝단 성능이 어떻게 변하는지 통째로 검증</strong>합니다.
+        덕분에 “어느 단계가 진짜 병목인지”, “앞단 센서가 어느 정도 정밀도를 지켜야 뒷단이 안전한지”를 정확히 알 수 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-teal">기법 2</span> 방향성 요인 민감도 분석 (Directional Factor Sensitivity)</h3>
+      <p>
+        보통 AI 설명 기법은 “습도가 제일 중요합니다” 정도로만 말합니다. 하지만 현장 엔지니어가 진짜 알고 싶은 건
+        <strong>“그래서 온도를 올리면 불량이 줄어드나요, 늘어나나요? 습도가 올라갔을 때 토출량을 얼마나 보정해야 상쇄되나요?”</strong>입니다.
+      </p>
+      <p>
+        방향성 요인 민감도는 다른 조건을 고정해 두고 각 변수를 조금씩 움직였을 때 결과물이 <strong>어느 방향(+ / −)으로 얼마나 반응하는지</strong>를 분해합니다.
+        블랙박스 AI를 현장 작업자가 이해하고 조작할 수 있는 ‘조종석 계기판’으로 바꿔 주는 기법입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-amber">기법 3</span> 다목적 파레토 프론티어 (Multi-Objective Pareto Frontier)</h3>
+      <p>
+        현장에서는 두 가지 목표가 항상 충돌합니다. 원료를 아끼면(원가 절감) 미충진 불량이 늘고, 번호판을 여러 프레임 보며 꼼꼼히 읽으면 정확도는 오르지만 처리 시간이 늘어납니다.
+        로봇 팔이 사이드미러를 아주 크게 돌아가면 안전하지만 접근 시간이 길어집니다.
+      </p>
+      <p>
+        <strong>파레토 프론티어</strong>는 “한쪽을 희생하지 않고는 다른 쪽을 더 개선할 수 없는 최상단 경계선”입니다.
+        AI가 정답 하나만 강요하지 않고, 이 경계선 위에 있는 <strong>‘원가 절감 모드’, ‘균형 모드’, ‘고품질 방어 모드’</strong>를 한눈에 보여 주어 공장장·엔지니어가 납기와 단가 상황에 맞게 고를 수 있게 합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-rose">기법 4</span> 제어 불가 오차인자 하 로버스트 최적화 (Robust Optimization)</h3>
+      <p>
+        공장 변수에는 두 종류가 있습니다. 작업자가 다이얼을 돌려 맞출 수 있는 <strong>제어인자</strong>(금형 온도, 토출량, 경화시간)와,
+        작업자가 마음대로 바꿀 수 없는 <strong>오차인자(Noise Factor)</strong>(장마철 외기 습도, 금형 노후에 따른 캐비티 온도 저하, 야간 역광과 카메라 오차)입니다.
+      </p>
+      <p>
+        일반 최적화는 평균 조건만 보고 가장 뾰족하고 높은 점수를 주는 세팅을 고릅니다. 문제는 뾰족한 봉우리 위에서는 바람(오차인자)이 조금만 불어도 절벽 아래로 굴러떨어진다는 점입니다.
+        반면 <strong>로버스트 최적화</strong>는 최악의 외란 시나리오를 일부러 다 집어넣어 평가한 뒤, <strong>바람이 세게 불어도 품질이 무너지지 않는 ‘넓고 평평한 고원’ 위의 운전점</strong>을 찾아냅니다.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일반 최적점과 로버스트 최적점 비교 개념도">
+          <!-- Axes -->
+          <line x1="60" y1="185" x2="710" y2="185" stroke="#9ca3af" stroke-width="1.5"/>
+          <line x1="60" y1="25" x2="60" y2="185" stroke="#9ca3af" stroke-width="1.5"/>
+          <text x="385" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4b5563">공정 세팅 조건 (외란에 따라 좌우로 흔들림)</text>
+          <text x="24" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4b5563" transform="rotate(-90 24 108)">품질 안정성</text>
+
+          <!-- Performance Curve: Sharp peak on left, Wide plateau on right -->
+          <path d="M 85 168 C 145 165, 175 155, 198 42 C 221 155, 250 165, 320 155 C 390 145, 425 72, 475 68 C 525 64, 585 64, 625 76 C 660 88, 680 140, 700 160"
+                fill="none" stroke="#0f294a" stroke-width="3"/>
+
+          <!-- Noise band on Sharp Peak -->
+          <rect x="163" y="34" width="70" height="151" fill="#be123c" fill-opacity="0.11" rx="4"/>
+          <circle cx="198" cy="42" r="6" fill="#be123c"/>
+          <line x1="163" y1="145" x2="233" y2="145" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="198" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">일반 최적점 (취약)</text>
+          <text x="198" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">외란 시 품질 급락</text>
+
+          <!-- Noise band on Wide Plateau -->
+          <rect x="490" y="52" width="90" height="133" fill="#0f766e" fill-opacity="0.12" rx="4"/>
+          <circle cx="535" cy="66" r="6" fill="#0f766e"/>
+          <line x1="490" y1="73" x2="580" y2="73" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="535" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">Multi-Sigma 로버스트 최적점</text>
+          <text x="535" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">습도·금형 오차가 흔들어도</text>
+          <text x="535" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">고원 위에서 품질 방어</text>
+        </svg>
+        <div class="diagram-caption">그림 2. 맑은 날 1등인 뾰족한 최적점 대신, 외란(음영 폭)이 흔들어도 무너지지 않는 고원형 로버스트 최적점을 선택</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: KDMTECH -->
+  <section id="kdm">
+    <div class="sec-kicker">Company 01 · 09:00 미팅</div>
+    <h2 class="sec-title">3. 케이디엠텍 — Neuro-Symbolic(소형 LLM + 기호 검증기) &amp; 오프라인 양자화</h2>
+    <p class="sec-lead">
+      플랜트 견적·구매(RFQ → BOM → 공급사 견적 대조)는 말의 문맥도 읽어야 하고, 숫자와 규격(재질·구경·스케줄·압력등급)은 단 하나도 틀리면 안 되는 영역입니다.
+      이 모순을 푸는 해법이 <strong>신경망(LLM)과 기호 규칙(Python Verifier)의 역할 분담</strong>입니다.
+    </p>
+
+    <div class="card">
+      <h3>왜 일반 LLM에 견적서를 통째로 맡기면 위험한가?</h3>
+      <p>
+        대형 언어모델(LLM)은 본질적으로 ‘그럴듯한 다음 단어를 확률적으로 예측하는 모델’입니다.
+        이메일 본문이나 들쭉날쭉한 견적 표에서 “이 공급사가 스테인리스 배관을 납기 2주 늦춰서 제안했구나”라는 <strong>비정형 문맥 독해</strong>는 기가 막히게 잘합니다.
+      </p>
+      <p>
+        하지만 단가 × 수량 = 합계가 맞는지 검산하거나, 배관 규격에서 <code>Sch80</code>이 빠졌는지 누락 없이 전수 검사하는 일은 확률 모델이 종종 착각(환각)을 일으킵니다.
+        반대로 전통적인 코드(정규식·엑셀 매크로)는 계산은 100% 정확하지만, 공급사마다 제각각인 이메일 말투와 OCR 오타를 전혀 읽지 못합니다.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="케이디엠텍 Neuro-Symbolic 2단 분업 아키텍처">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f294a"/>
+            </marker>
+          </defs>
+          <!-- Input -->
+          <rect x="10" y="42" width="150" height="100" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4"/>
+          <text x="85" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">지저분한 현장 입력</text>
+          <text x="85" y="94" text-anchor="middle" font-size="11.5" fill="#4b5563">이메일 산문 · OCR 스캔</text>
+          <text x="85" y="112" text-anchor="middle" font-size="11.5" fill="#4b5563">A/B사 제각각 견적 표</text>
+
+          <line x1="160" y1="92" x2="192" y2="92" stroke="#0f294a" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- Stage 1 -->
+          <rect x="196" y="24" width="220" height="136" rx="12" fill="#eef3f9" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="306" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">STAGE 1 · 신경망 (Neural)</text>
+          <text x="306" y="70" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f294a">KDM-Plant-BOM-9B</text>
+          <text x="306" y="92" text-anchor="middle" font-size="12" fill="#1f2937">• 플랜트 도메인 LoRA 특화 학습</text>
+          <text x="306" y="111" text-anchor="middle" font-size="12" fill="#1f2937">• 비정형 문맥을 표준 JSON으로 번역</text>
+          <text x="306" y="130" text-anchor="middle" font-size="12" fill="#1f2937">• 오프라인 RTX 3060에서 구동</text>
+
+          <line x1="416" y1="92" x2="448" y2="92" stroke="#0f294a" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- Stage 2 -->
+          <rect x="452" y="24" width="190" height="136" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="547" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">STAGE 2 · 기호 (Symbolic)</text>
+          <text x="547" y="70" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f294a">결정론적 검증기</text>
+          <text x="547" y="92" text-anchor="middle" font-size="12" fill="#1f2937">• 단가×수량=합계 100% 검산</text>
+          <text x="547" y="111" text-anchor="middle" font-size="12" fill="#1f2937">• 필수 규격 누락·불일치 확정</text>
+          <text x="547" y="130" text-anchor="middle" font-size="12" fill="#1f2937">• 환각 제로 · 밀리초 단위 실행</text>
+
+          <line x1="642" y1="92" x2="670" y2="92" stroke="#0f294a" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- Output -->
+          <rect x="674" y="42" width="96" height="100" rx="10" fill="#0f294a"/>
+          <text x="722" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">감사 리포트</text>
+          <text x="722" y="98" text-anchor="middle" font-size="11" fill="#cbd5e1">표준 BOM</text>
+          <text x="722" y="116" text-anchor="middle" font-size="11" fill="#fde68a">누락·오류 경고</text>
+        </svg>
+        <div class="diagram-caption">그림 3. 케이디엠텍 Neuro-Symbolic 파이프라인 — 독해는 AI가, 검산과 규격 감사는 결정론적 코드가 분담</div>
+      </div>
+
+      <ul class="clean">
+        <li><strong>LoRA 특화 학습 &amp; 합성 증류(Synthetic Distillation):</strong> 케이디엠텍의 실제 견적서를 받기 전이라도, 대형 AI가 한국 플랜트 EPC 규격(열교환기·배관·밸브·SUS316L·Sch40/80·ASME/KS)을 반영한 다양한 시나리오를 생성하고, 규칙 검증기로 정답이 확실한 사례만 걸러 9B 소형 모델의 ‘플랜트 전용 뇌(LoRA 어댑터)’를 학습시켰습니다.</li>
+        <li><strong>GGUF 양자화와 오프라인 구동:</strong> 견적 단가와 거래처 정보는 회사의 핵심 영업 비밀이라 외부 클라우드(ChatGPT 등)에 올릴 수 없습니다. 모델 가중치를 4비트 수준(GGUF Q4_K_M)으로 정밀 압축해, <strong>인터넷 선을 뽑은 사무실 일반 GPU PC(RTX 3060)</strong> 안에서도 실무에 바로 쓸 수 있는 속도로 돌아가게 만들었습니다.</li>
+        <li><strong>OOD 스트레스 테스트에서 발견한 진짜 약점 — 단위 혼용:</strong> 학습 때 본 적 없는 이메일·OCR·대체품·분할 견적은 매우 잘 통과했지만, <code>2인치 ↔ 50A</code>나 <code>6m × 10본 ↔ 60m</code>처럼 <strong>물리적으로는 같은데 표기 단위만 다른 경우</strong>에 모델이 보수적으로 “불일치 경고”를 띄우는 패턴이 집중 발견되었습니다.</li>
+      </ul>
+
+      <div class="callout amber">
+        <div class="callout-title">왜 ‘단위 혼용 오탐’ 발견이 오히려 강력한 무기인가?</div>
+        이 오탐은 AI의 독해력이 부족해서 생긴 게 아니라, <strong>단위 환산표(ASME/KS 등가 사전)</strong>가 아직 2단계 검증기에 안 들어갔기 때문입니다. 즉, 무거운 모델을 다시 학습할 필요 없이 2단계 파이썬 검증기에 단위 환산 규칙만 추가하면 곧바로 닫히는 ‘구조적으로 해결 가능한 문제’임을 스스로 진단해 낸 것입니다.
+      </div>
+
+      <details class="qa">
+        <summary>💬 예상 질문: “그냥 챗GPT나 제미나이에 견적서 복붙하면 되는 거 아닌가요?”</summary>
+        <div class="qa-body">
+          두 가지가 결정적으로 다릅니다. 첫째, <strong>영업기밀 유출</strong>입니다. 발주처 도면 규격과 협력사 단가표를 외부 서버로 보내지 않고, 사무실 PC 내부에서 인터넷 없이 처리합니다. 둘째, <strong>검산 신뢰성</strong>입니다. 일반 LLM은 산수와 규격 누락 검사에서 가끔 그럴듯하게 틀리지만, 저희는 LLM이 추출한 구조화 데이터를 결정론적 기호 검증기가 수학적으로 다시 감수하는 2단 구조라 “말은 잘하는데 계산을 틀리는” 사고를 구조적으로 막습니다.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>💬 예상 질문: “우리 회사 실제 엑셀·PDF 양식은 훨씬 지저분한데 바로 되나요?”</summary>
+        <div class="qa-body">
+          지금 만든 엔진은 귀사 실제 데이터를 받기 전, 한국 플랜트 표준 규격과 일부러 꼬아 둔 이메일·OCR 문서로 만든 베이스라인입니다. 귀사의 과거 견적서와 자주 쓰시는 사내 품목코드·단위 환산표만 확보되면, Stage 2 단위 등가 사전 반영과 추가 LoRA 미세조정으로 귀사 양식에 맞춰 즉시 정밀도를 끌어올릴 수 있습니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PART 3: ARKMOBILITY -->
+  <section id="ark">
+    <div class="sec-kicker">Company 02 · 09:30 후보</div>
+    <h2 class="sec-title">4. 아크모빌리티 — 극한 OOD 비전 강건화 · 시계열 투표 · 비전→로봇 연쇄 안전 제어</h2>
+    <p class="sec-lead">
+      무인 톨게이트 로봇은 “악천후 속 번호판 인식”과 “사이드미러를 피해서 차종별 창문 앞으로 팔을 뻗는 제어”가 한 몸처럼 돌아가야 합니다.
+      핵심은 <strong>개별 모델의 고립된 점수가 아니라, 카메라의 오차가 로봇 팔의 안전에 미치는 연쇄 영향</strong>을 푸는 것입니다.
+    </p>
+
+    <div class="card">
+      <h3>기법 ① OOD 열화 학습 + 다중프레임 시계열 투표 (LPR)</h3>
+      <p>
+        1차 실험에서 깨끗한 번호판과 가벼운 비 정도만 보고 학습한 모델은, <strong>해상도가 크게 떨어지고 흙탕물이 반쯤 가린 채 삐딱하게 찍힌 극한 OOD 번호판</strong> 앞에서 완전히 무너졌습니다.
+        이를 해결하기 위해 두 가지 기법을 결합했습니다.
+      </p>
+      <ul class="clean">
+        <li><strong>극한 OOD 도메인 랜덤화 학습:</strong> 야간 저조도, 빗줄기, 헤드라이트 역광, 저해상도 뭉개짐, 흙탕물 부분 가림, 촬영 기울기를 학습 과정에 의도적으로 섞어, AI가 특정 픽셀이 아니라 문자 고유의 골격 패턴을 익히도록 단련했습니다.</li>
+        <li><strong>다중프레임 시계열 투표(Temporal Voting):</strong> 차량이 정차선으로 들어오는 0.3초 남짓한 동안 카메라는 10장 이상의 연속 프레임을 찍습니다. 한 프레임에서는 빗방울이나 반사가 숫자를 가릴 수 있지만, <strong>연속 프레임들의 예측을 자리별 다수결(투표)로 합치면</strong> 일시적 노이즈가 상쇄되어 인식률이 극적으로 올라갑니다. 이것이 바로 <em>프레임 수(지연 시간) vs 인식률의 파레토 트레이드오프</em>입니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>기법 ② Multi-Sigma AI 연쇄: 비전 3D 오차 → 6-DoF 로봇 팔 충돌 회피</h3>
+      <p>
+        로봇 팔 강화학습(PPO)을 시뮬레이션에서 훈련시키면, 창문과 사이드미러의 정확한 3D 좌표를 알고 있을 때는 충돌 없이 완벽하게 창문 앞에 도달합니다.
+        <strong>하지만 현실의 카메라는 거리를 완벽하게 재지 못합니다.</strong> 비가 오거나 역광이 치면 추정 좌표에 수 cm의 오차(σ)가 섞입니다.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="비전 3D 오차 연쇄 및 가상 안전 버퍼 개념도">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f294a"/>
+            </marker>
+          </defs>
+          <!-- Vision Box -->
+          <rect x="12" y="32" width="200" height="124" rx="12" fill="#eef3f9" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="112" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">UPSTREAM · 3D 비전</text>
+          <text x="112" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">창문·미러 위치 추정</text>
+          <text x="112" y="106" text-anchor="middle" font-size="12" fill="#1f2937">현장 오차(σ) 발생:</text>
+          <text x="112" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">0cm → 1cm → 2cm → 4cm</text>
+
+          <line x1="212" y1="94" x2="250" y2="94" stroke="#0f294a" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <!-- Safety Buffer Box -->
+          <rect x="254" y="32" width="230" height="124" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="369" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">ROBUST DEFENSE</text>
+          <text x="369" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">가상 미러 안전 버퍼</text>
+          <text x="369" y="105" text-anchor="middle" font-size="12" fill="#1f2937">로봇 머릿속에 사이드미러를</text>
+          <text x="369" y="123" text-anchor="middle" font-size="12" fill="#1f2937">실제보다 살짝 더 크게 그려</text>
+          <text x="369" y="141" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">오차가 튀어도 우회 유도</text>
+
+          <line x1="484" y1="94" x2="522" y2="94" stroke="#0f294a" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <!-- Robot Box -->
+          <rect x="526" y="32" width="240" height="124" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+          <text x="646" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">DOWNSTREAM · 6-DoF 제어</text>
+          <text x="646" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">설계 임계치 정량 도출</text>
+          <text x="646" y="105" text-anchor="middle" font-size="12" fill="#1f2937">• σ가 일정 한계 넘으면 성공률 급락</text>
+          <text x="646" y="124" text-anchor="middle" font-size="12" fill="#1f2937">• 센서(ToF/스테레오) 요구 정밀도를</text>
+          <text x="646" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">  하드웨어 구매 전에 먼저 확정</text>
+        </svg>
+        <div class="diagram-caption">그림 4. 아크모빌리티 AI 연쇄 설계 — 카메라 오차를 로봇 제어기에 직접 주입해 센서 스펙과 안전 버퍼를 결정</div>
+      </div>
+
+      <p>
+        Multi-Sigma의 <strong>AI 연쇄 민감도 분석</strong>을 적용해 카메라 3D 오차를 단계별로 키워가며 6-DoF 로봇 팔을 수백 번 돌려본 결과,
+        <strong>어느 오차 구간까지는 안전하게 버티고, 어느 구간을 넘어서면 SUV·트럭 사이드미러와 충돌이 시작되는지</strong> 임계선이 뚜렷하게 드러났습니다.
+        여기에 로봇의 장애물 지도에 <strong>가상 안전 버퍼(Virtual Safety Buffer)</strong>를 얹어, 센서 오차가 생겨도 로봇이 스스로 조금 더 넉넉하게 피해 가면서 도달 성공률과 접근 시간을 함께 지키는 파레토 해까지 찾아냈습니다.
+      </p>
+
+      <details class="qa">
+        <summary>💬 예상 질문: “실물 로봇 팔 없이 시뮬레이션으로 돌린 게 현장에 도움이 되나요?”</summary>
+        <div class="qa-body">
+          오히려 실물 제작 전에 반드시 해야 하는 단계입니다. 카메라가 몇 cm 오차를 낼 때 로봇 팔이 사이드미러를 치는지 미리 시뮬레이션으로 밝혀내야, ToF·스테레오 카메라를 어떤 등급으로 살지 과잉 투자와 저성능 실패를 동시에 막을 수 있습니다. 또한 번호판 인식·차량 검출·깊이 추정 3개 비전 모델을 모두 합쳐도 경량 GPU 한 장에서 실시간으로 여유 있게 돌아가도록 엣지 경량화까지 검증해 두었습니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PART 4: HYUNDAI -->
+  <section id="hyundai">
+    <div class="sec-kicker">Company 03 · 13:30 확정</div>
+    <h2 class="sec-title">5. 현대공업 — 2단계 공정·파형 연쇄 + 로버스트 최적화 + 불량 사진 0장(Zero-Defect) 비전</h2>
+    <p class="sec-lead">
+      현대공업은 이미 기존 지도학습 딥러닝 검사를 현장에 적용해 본 팀이기 때문에, <strong>기존 AI가 현장에서 부딪히는 진짜 한계 두 가지</strong>
+      (① 외란에 약한 발포 조건, ② 신규 차종마다 불량 사진이 없어 재학습이 막히는 비전 검사)를 정면 돌파하는 기법을 설계했습니다.
+    </p>
+
+    <div class="card">
+      <h3>과제 A · PU 발포 품질 예측 &amp; Multi-Sigma 로버스트 공정 최적화</h3>
+      <p>
+        자동차 시트 PU 발포 공정은 원료 배합비, 온도, 금형 온도, 경화시간뿐 아니라 <strong>장마철 외기 습도</strong>와 <strong>금형 캐비티별 열화(온도 편차)</strong>가 뒤엉켜 미충진·핀홀·경도 불량이 터집니다.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현대공업 2단계 공정-파형 AI 연쇄 구조">
+          <defs>
+            <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f294a"/>
+            </marker>
+          </defs>
+          <!-- Static Inputs -->
+          <rect x="10" y="20" width="182" height="68" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.3"/>
+          <text x="101" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111827">① 정적 공정 세팅값</text>
+          <text x="101" y="67" text-anchor="middle" font-size="11" fill="#4b5563">금형온도 · 토출량 · 배합비 · 습도</text>
+
+          <!-- Dynamic Waveform -->
+          <rect x="10" y="102" width="182" height="68" rx="10" fill="#eef3f9" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="101" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">② 실시간 압력 파형</text>
+          <text x="101" y="149" text-anchor="middle" font-size="11" fill="#1f2937">주입 순간의 심전도 (BiGRU)</text>
+
+          <line x1="192" y1="54" x2="232" y2="84" stroke="#0f294a" stroke-width="1.8" marker-end="url(#arr4)"/>
+          <line x1="192" y1="136" x2="232" y2="106" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr4)"/>
+
+          <!-- Sub-models -->
+          <rect x="236" y="28" width="210" height="130" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="341" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">AI CHAINING · 유형별 서브모델</text>
+          <text x="341" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f294a">미충진(Void) 예측 모델</text>
+          <text x="341" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f294a">핀홀(Pinhole) 예측 모델</text>
+          <text x="341" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f294a">경도 편차(Hardness) 모델</text>
+          <text x="341" y="146" text-anchor="middle" font-size="11" fill="#4b5563">→ 종합 불량 확률 &amp; 원인 분해</text>
+
+          <line x1="446" y1="93" x2="484" y2="93" stroke="#0f294a" stroke-width="2" marker-end="url(#arr4)"/>
+
+          <!-- Robust Optimizer -->
+          <rect x="488" y="28" width="280" height="130" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+          <text x="628" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">MULTI-SIGMA 로버스트 최적화</text>
+          <text x="628" y="79" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f294a">원가 vs 최악 불량률 파레토</text>
+          <text x="628" y="104" text-anchor="middle" font-size="12" fill="#1f2937">• 장마철 습도·금형 열화 9시나리오 검증</text>
+          <text x="628" y="123" text-anchor="middle" font-size="12" fill="#1f2937">• 원가를 거의 올리지 않고도 최악의 날</text>
+          <text x="628" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">  불량 폭증을 막는 운전점 역추천</text>
+        </svg>
+        <div class="diagram-caption">그림 5. 현대공업 PU 발포 파이프라인 — 정적 세팅 + 압력 파형 심전도 결합 → 외란 방어용 로버스트 운전점 도출</div>
+      </div>
+
+      <ul class="clean">
+        <li><strong>왜 압력 파형(BiGRU)이 결정적인가?</strong> 설비 세팅값은 “출발 전 계획”일 뿐입니다. 원료가 금형 내부로 주입되는 순간의 압력 곡선은 발포 반응이 실제로 잘 퍼지고 있는지 보여주는 <strong>공정의 심전도(ECG)</strong>입니다. 세팅값만 쓸 때보다 실시간 압력 파형 시계열 모델을 연쇄 결합했을 때 불량 판별력이 크게 도약한다는 사실을 정량적으로 입증했습니다.</li>
+        <li><strong>Multi-Sigma 로버스트 최적화의 위력:</strong> 외기 습도가 크게 치솟고 노후 금형 온도가 떨어지는 9가지 최악 조건을 동시에 걸고 탐색한 결과, <strong>원가를 기존 표준 조건과 거의 똑같이 유지하면서도 최악의 날 불량 폭증을 대폭 꺾어 주는 로버스트 운전점</strong>을 찾아냈습니다. 현장 상황에 따라 ‘원가 절감형’, ‘균형 로버스트형’, ‘고품질 방어형’ 3가지 파레토 모드를 고를 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>과제 B · 불량 사진 0장(Zero-Defect) Few-Shot PatchCore + 외란 증강 메모리 뱅크</h3>
+      <p>
+        현대공업 같은 다품종 부품 라인에서 기존 지도학습 비전 AI가 계속 멈추는 이유는 단순합니다.
+        <strong>“신규 차종이나 트림이 바뀔 때마다 불량 사진과 부품 누락 사진이 아직 안 쌓여서 재학습을 못 한다”</strong>는 점입니다.
+      </p>
+      <p>
+        이를 푸는 핵심 기법이 <strong>DINOv2 + PatchCore 기반 Few-Shot 이상 탐지</strong>입니다.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PatchCore 불량사진 0장 이상탐지 및 외란 증강 원리">
+          <defs>
+            <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f294a"/>
+            </marker>
+          </defs>
+          <!-- Normal 20 -->
+          <rect x="12" y="28" width="166" height="122" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="95" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">학습 데이터</text>
+          <text x="95" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">정상 사진 20장</text>
+          <text x="95" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">(불량 사진 0장!)</text>
+          <text x="95" y="126" text-anchor="middle" font-size="11.5" fill="#4b5563">신규 차종 첫날 바로 구축</text>
+
+          <line x1="178" y1="89" x2="210" y2="89" stroke="#0f294a" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <!-- Augmentation Bank -->
+          <rect x="214" y="28" width="234" height="122" rx="12" fill="#eef3f9" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="331" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">외란 증강 + DINOv2 특징 사전</text>
+          <text x="331" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">강건 정상 메모리 뱅크</text>
+          <text x="331" y="102" text-anchor="middle" font-size="11.8" fill="#1f2937">정상 20장에 회전·편차·역광·블러를</text>
+          <text x="331" y="120" text-anchor="middle" font-size="11.8" fill="#1f2937">미리 입혀 패치별 ‘정상 사전’ 구축</text>
+          <text x="331" y="138" text-anchor="middle" font-size="11.5" fill="#1d4ed8" font-weight="700">→ 흔들린 정상품을 불량으로 오해 방지</text>
+
+          <line x1="448" y1="89" x2="480" y2="89" stroke="#0f294a" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <!-- Inference -->
+          <rect x="484" y="28" width="282" height="122" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+          <text x="625" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">실시간 검사 + 로컬 VLM 리포트</text>
+          <text x="625" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">사전 거리 비교 → 결함 히트맵</text>
+          <text x="625" y="102" text-anchor="middle" font-size="11.8" fill="#1f2937">• 정상 사전과 낯선 조각만 붉게 표시</text>
+          <text x="625" y="120" text-anchor="middle" font-size="11.8" fill="#1f2937">• 로컬 VLM이 불량 위치·조치 권고 요약</text>
+          <text x="625" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">• 공장 폐쇄망 PC에서 택타임 내 실행</text>
+        </svg>
+        <div class="diagram-caption">그림 6. Zero-Defect PatchCore 원리 — 불량을 외우지 않고 ‘외란을 견디는 정상 부품 사전’을 만들어 낯선 조각을 탐지</div>
+      </div>
+
+      <ul class="clean">
+        <li><strong>PatchCore의 직관적 작동 원리:</strong> “무엇이 불량인가”를 가르치는 대신, 정상 부품 20장을 잘게 쪼갠 뒤 강력한 시각 기반 모델(<code>DINOv2</code>)로 각 조각의 생김새를 기억해 <strong>‘정상 부품 백과사전(Memory Bank)’</strong>을 만듭니다. 새 제품이 지나갈 때 이 사전에 없는 낯선 조각이 나타나면 바로 부품 누락·결손으로 집어냅니다.</li>
+        <li><strong>왜 현장 외란 OOD에서 흔들렸고, 어떻게 되살렸나?</strong> 지그가 살짝 돌아가고(회전), 부품 위치가 어긋나고, 조명이 대각선으로 비치고, 초점이 살짝 흐려지는(블러) 현장 외란을 걸었더니 깨끗한 정상 사진만 외운 초기 뱅크는 성능이 크게 떨어졌습니다. 해결책은 불량 사진을 모으는 것이 아니라, <strong>가지고 있는 정상 20장에 미리 회전·위치편차·역광·블러 변형을 입혀 사전에 등록</strong>하는 것이었습니다. 불량 사진 0장이라는 장점은 그대로 지키면서 현장 외란 방어력을 크게 끌어올렸습니다.</li>
+      </ul>
+
+      <details class="qa">
+        <summary>💬 예상 질문: “발포 데이터는 합성 데이터로 만든 건데, 실제 우리 공장 PLC·MES 데이터에 바로 쓸 수 있나요?”</summary>
+        <div class="qa-body">
+          네, 합성 데이터는 귀사 사내 데이터를 받기 전에 <strong>‘공정 연쇄 모델 + Multi-Sigma 로버스트 최적화 엔진’의 파이프라인과 방법론이 실제로 돌아간다는 것을 증명</strong>하기 위해 만든 물리 규칙 기반 시뮬레이터입니다. 엔진 구조는 CSV/PLC 로그 스키마만 연결하면 그대로 재학습되도록 만들어져 있으므로, 귀사의 과거 샷 데이터와 불량 이력을 연결하면 동일한 파레토·로버스트 최적 운전점을 귀사 라인 기준으로 바로 뽑아낼 수 있습니다.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>💬 예상 질문: “비전 검사에서 정상 사진만으로 쓰면 현장 조명 바뀔 때 오탐(과검)이 쏟아지지 않나요?”</summary>
+        <div class="qa-body">
+          정확히 그 지점이 기존 정상-온리(Anomaly Detection) 모델의 가장 큰 약점입니다. 그래서 저희도 일부러 회전·지그 편차·대각선 역광·블러를 한꺼번에 걸어 테스트했고, 일반 방식이 무너지는 것을 직접 확인한 뒤 <strong>외란 증강 정상 메모리 뱅크(DINOv2 Multi-Layer)</strong>로 보강해 정상품을 불량으로 잘못 잡는 과검(오탐)을 억제하면서 검출력을 회복시켰습니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PART 4.5: SENIOR RESEARCHER FEATURE & FIGURE NOTES -->
+  <section id="senior-notes">
+    <div class="sec-kicker">Senior Researcher Review · 특성공학 · 피규어 · 논리 방어</div>
+    <h2 class="sec-title">6. 시니어 연구자 관점: 특성공학·피규어·도식 말로 풀어 설명하기</h2>
+    <p class="sec-lead">
+      실무 기술 임원이나 시니어 연구자가 피규어와 기법을 뜯어보며 날카로운 질문을 던질 때,
+      숫자를 반복하지 않고 <strong>특성공학(Feature Engineering)과 아키텍처의 합리성</strong>으로 정면 돌파하는 구술 논리입니다.
+    </p>
+
+    <div class="card">
+      <h3><span class="badge">핵심 방어 01</span> 케이디엠텍 — 왜 8대 정형 피처 + 단위 정규화 레이어인가?</h3>
+      <p>
+        <strong>특성공학의 합리성:</strong> 비정형 이메일·OCR 텍스트를 AI에게 던지고 곧바로 “문제가 있나?”를 묻지 않고, 플랜트 구매의 핵심 엔티티 8개(품목·재질·구경·Sch·압력등급·수량·단가·납기)라는 <strong>표준 중간 피처(Canonical JSON)</strong>로 먼저 사상(mapping)시켰습니다. 신경망은 비정형 독해만 맡고, 산술 검산과 규격 누락 확정은 결정론적 코드가 맡는 분업입니다.
+      </p>
+      <p>
+        <strong>피규어 해석 &amp; 말 고치기:</strong> 왼쪽 비교 차트는 합성 데이터 점수가 현장 보장치라는 뜻이 아니라, 미학습 OOD 조건에서 <em>범용 LLM → 도메인 LoRA → +기호 검증기</em>로 갈수록 구조적 이득이 쌓인다는 <strong>아키텍처 검증(Ablation)</strong>입니다.
+        오른쪽 오류 해부에서 잔여 오탐의 대부분이 단위 혼용(<code>2"↔50A</code>, <code>6m×10본↔60m</code>)에 몰린 것은 약점이 아니라, <strong>“단위 환산은 LLM 가중치에 외우게 할 문제가 아니라 Stage 2 앞단의 결정론적 단위 정규화 피처(Canonical Unit Layer)로 분리해야 한다”</strong>는 설계 근거를 실험으로 입증한 결과입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-teal">핵심 방어 02</span> 아크모빌리티 — 시계열 분산 감소 &amp; 단안 Depth vs 절대 거리 보정</h3>
+      <p>
+        <strong>LPR 특성공학(공간 + 시간 축):</strong> 빗방울·흙탕물이 튄 단일 프레임에서 억지로 무거운 모델로 버티지 않고, 도메인 랜덤화로 문자 골격 피처를 학습시킨 뒤 0.3초 동안 들어오는 연속 프레임의 자리별 다수결(Temporal Voting)로 일시적 노이즈 분산을 깎아 냅니다. 왼쪽 파레토 피규어는 엣지 실시간성을 지키면서도 극한 악천후를 뚫는 <strong>시간-정확도 균형</strong>을 보여 줍니다.
+      </p>
+      <p>
+        <strong>절대 거리 오해 차단 (필수 방어 포인트):</strong> 단안 깊이 추정(<code>Depth Anything V2</code>)은 본질적으로 <em>상대 깊이(Relative Depth)</em> 모델이지 절대 미터 측정기가 아닙니다. 따라서 “단안 카메라 하나로 1.5cm 정밀도를 잰다”고 말하면 안 됩니다.
+        정확한 설명은 <strong>“단안 Depth는 저비용으로 창문·사이드미러의 3D 장면 구조를 실시간 파악하는 용도이고, 실제 로봇 충돌을 막으려면 절대 거리 오차를 ±1.5cm 이내로 잡는 ToF/스테레오 보정(Metric Calibration)이 필수라는 하드웨어 설계 조건을 AI 연쇄 시뮬레이션으로 먼저 도출했다”</strong>입니다. 가상 안전 버퍼 역시 센서 오차 하에서 제어기 내부 충돌 반경에 여유 마진을 두는 로버스트 제어의 정석입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-rose">핵심 방어 03</span> 현대공업 — 비선형 교호작용(Interaction) &amp; 정상 다양체(Normal Manifold)</h3>
+      <p>
+        <strong>PU 발포 특성공학(정적 레시피 + 동적 압력 심전도):</strong> 금형온도·배합비·토출량은 주입 전 레시피(Static Feature)일 뿐이고, 실제 미충진·핀홀·경도 이상은 금형 안에서 원료가 발포·경화하는 수 초 사이에 결정됩니다. 이때 찍히는 <strong>3채널 주입 압력 파형(BiGRU)이 공정의 심전도</strong>이며, 정적 피처에 동적 파형 피처를 연쇄 결합했을 때 판별력이 크게 도약하는 물리적 이유입니다.
+      </p>
+      <p>
+        <strong>민감도 차트 vs 로버스트 최적해 간극 해소 (필수 방어 포인트):</strong> 왼쪽 요인 민감도(단일 변수 1차 편미분)에서는 외기 습도가 압도적이고 금형온도 단독 영향은 작아 보이는데, 오른쪽 로버스트 파레토에서는 금형온도와 토출량을 함께 올려 최악 불량률을 대폭 꺾어 냅니다.
+        이유는 <strong>공정의 비선형 교호작용(Interaction)</strong> 때문입니다. 맑은 날 기준점에서는 단일 변수 1차 효과가 작지만, 장마철 고습도와 노후 금형 온도 저하가 동시에 덮치는 최악 시나리오에서는 금형온도·토출량 조합이 강력한 방어벽으로 작동합니다.
+      </p>
+      <p>
+        <strong>비전 PatchCore 특성공간 설계:</strong> 일반 분류 백본(<code>WideResNet50</code>) 대신 자기지도학습 <code>DINOv2</code> 다층 레이어(<code>[4, 7, 10, 11]</code>)를 결합해 표면 결손(저층)과 부품 구조 유무(고층)를 동시에 잡았습니다. 그리고 정상 20장에 회전·지그 편차·역광·블러를 미리 증강해 메모리 뱅크에 넣은 것은, 수학적으로 <strong>불량 사진 0장 원칙을 지키면서 ‘정상 다양체(Normal Manifold)의 허용 반경’을 현장 기구 공차만큼 확장해 둔 특성공간 설계</strong>입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- PART 5: 1-MINUTE CHEAT SHEET -->
+  <section id="cheatsheet">
+    <div class="sec-kicker">Quick Reference · 미팅 직전 1분 복습</div>
+    <h2 class="sec-title">7. 기법별 한 문장 설명 치트시트</h2>
+    <p class="sec-lead">
+      미팅 도중 전문 용어가 나오거나 질문이 들어왔을 때, 그대로 꺼내 쓸 수 있는 한 문장 정의입니다.
+    </p>
+
+    <div class="cheat-list">
+      <div class="cheat-item">
+        <div class="cheat-term">ID vs OOD 검증</div>
+        <div class="cheat-desc">“내부 연습문제(ID) 100점은 의미가 없어서, 일부러 학습에 없던 지저분한 현장 조건(OOD)을 걸어 깨지는 지점을 먼저 확인하고 보강했습니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">AI 연쇄 (Chaining)</div>
+        <div class="cheat-desc">“앞단 모델의 예측과 오차가 뒷단 모델·로봇·판정에 어떻게 전파되는지 파이프라인 전체를 연결해 병목과 센서 요구 스펙을 찾아내는 기법입니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">파레토 프론티어</div>
+        <div class="cheat-desc">“원가와 품질, 속도와 정확도처럼 충돌하는 두 목표의 최적 경계선을 그려두고, 현장이 상황에 맞는 운전 모드를 선택할 수 있게 하는 기법입니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">로버스트 최적화</div>
+        <div class="cheat-desc">“맑은 날 최고점만 노리는 불안한 세팅 대신, 습도·노후·센서 오차 같은 통제 불가 외란이 닥쳐도 품질이 무너지지 않는 방어적 운전점을 찾는 기법입니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">Neuro-Symbolic<br />(케이디엠텍)</div>
+        <div class="cheat-desc">“지저분한 문맥 독해는 특화 소형 LLM이 맡고, 단가 검산과 규격 누락 확정은 환각이 없는 파이썬 규칙 검증기가 맡아 정확도와 보안을 동시에 잡는 2단 구조입니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">시계열 투표 &amp; 가상 버퍼<br />(아크모빌리티)</div>
+        <div class="cheat-desc">“번호판은 한 장에 의존하지 않고 연속 프레임 다수결로 읽고, 로봇 팔은 카메라 오차를 대비해 사이드미러를 실제보다 살짝 크게 인식해 안전하게 우회합니다.”</div>
+      </div>
+      <div class="cheat-item">
+        <div class="cheat-term">Zero-Defect PatchCore<br />(현대공업)</div>
+        <div class="cheat-desc">“불량 사진 없이 정상 부품 20장에 현장 외란 변형을 입힌 ‘정상 사전’을 만들어, 신규 차종 첫날부터 부품 누락과 결손을 바로 잡아내는 비전 기법입니다.”</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <div class="callout-title">📄 구체적인 실측 수치와 그래프가 필요할 때</div>
+      이 해설서에서 다룬 기법들의 실제 OOD 실측치·그래프·RTX 3060 오프라인 벤치마크가 담긴 <strong>Multi-Sigma 양식 A4 3종 합본 PDF</strong>는
+      <a href="./AGLab_울산3사_MultiSigma_OOD검증_A4_3종.pdf" target="_blank" style="color: #1d4ed8; font-weight: 800;">여기(A4 PDF 바로 열기)</a>에서 함께 확인하실 수 있습니다.
+    </div>
+  </section>
+
+  <footer>
+    <span>AG Lab · AI Engineering Services (울산 3사 미팅 내부 기법 해설서)</span>
+    <span>2026-12-15 · Non-Indexed Private Reference</span>
+  </footer>
+
+</main>
+</body>
+</html>
